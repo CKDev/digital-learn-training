@@ -10,6 +10,9 @@ gem 'sidekiq', '~> 8.0'
 gem 'recaptcha', '~> 5.16'
 gem 'net-http'
 
+# Pin json to version 2 until on rails 8+
+gem "json", "~> 2.21"
+
 # Front-end tooling
 gem 'vite_rails'
 
