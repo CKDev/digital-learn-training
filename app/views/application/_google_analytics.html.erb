@@ -1,10 +1,44 @@
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQCKCE7H6M"></script>
 <script>
-  (function(i,s,o,g,r,a,m){i["GoogleAnalyticsObject"]=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,"script","https://www.google-analytics.com/analytics.js","ga");
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-VQCKCE7H6M");
 
-  ga("create", "UA-37972615-9", "auto");
-  ga("send", "pageview");
+  // Course material downloads are served by Rails endpoints that return the file
+  // directly (no page renders), so they never produce a page_view. Track the
+  // link click instead.
+  (function() {
+    var DOWNLOAD_PATH = /^\/courses\/([^\/]+)\/(course_materials_files|course_materials_medias|course_attachments)(?:\/(\d+))?\/?$/;
+    var DOWNLOAD_TYPES = {
+      course_materials_files: { item: "file", all: "all_files" },
+      course_materials_medias: { item: "image", all: "all_images" },
+      course_attachments: { item: "all", all: "all" }
+    };
 
+    function trackDownload(event) {
+      if (event.type === "auxclick" && event.button !== 1) return;
+
+      var link = event.target.closest && event.target.closest("a[href]");
+      if (!link) return;
+
+      var url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+
+      var match = url.pathname.match(DOWNLOAD_PATH);
+      if (!match) return;
+
+      var types = DOWNLOAD_TYPES[match[2]];
+      gtag("event", "material_download", {
+        course_slug: match[1],
+        download_type: match[3] ? types.item : types.all,
+        file_id: match[3] || "",
+        file_name: link.getAttribute("data-ga-file-name") || "",
+        link_url: url.pathname
+      });
+    }
+
+    document.addEventListener("click", trackDownload, true);
+    document.addEventListener("auxclick", trackDownload, true);
+  })();
 </script>

@@ -18,6 +18,7 @@ const CourseImages = ({ images }) => (
         <Card key={image.id}>
           <CardActionArea
             href={image.downloadPath}
+            data-ga-file-name={image.fileName}
             target="_blank"
             sx={{ p: 1 }}
           >
@@ -42,6 +43,7 @@ const CourseImages = ({ images }) => (
                 <IconButton
                   color="primary"
                   href={image.downloadPath}
+                  data-ga-file-name={image.fileName}
                   target="_blank"
                   aria-label="Download"
                 >
