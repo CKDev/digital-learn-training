@@ -20,6 +20,7 @@ const CourseDocuments = ({ files, title = "Documents" }) => (
         <Card key={file.id}>
           <CardActionArea
             href={file.downloadPath}
+            data-ga-file-name={file.fileName}
             target="_blank"
             sx={{ p: 1 }}
           >
@@ -44,6 +45,7 @@ const CourseDocuments = ({ files, title = "Documents" }) => (
                 <IconButton
                   color="primary"
                   href={file.downloadPath}
+                  data-ga-file-name={file.fileName}
                   target="_blank"
                   aria-label="Download"
                 >
