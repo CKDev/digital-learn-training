@@ -30,8 +30,8 @@
   </fieldset>
 
   <fieldset>
-    <%= f.check_box :new_course %>
-    <%= f.label :new_course, "AT&T Course", class: "inline-label" %>
+    <%= f.label :attribution, "Provided By" %>
+    <%= f.select :attribution, options_for_select(Attributable::ATTRIBUTION_SELECT_OPTIONS, f.object.attribution) %>
   </fieldset>
 
   <div class="row">

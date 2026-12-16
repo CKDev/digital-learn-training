@@ -1,4 +1,5 @@
 class CourseMaterial < ApplicationRecord
+  include Attributable
   extend FriendlyId
   friendly_id :title, use: :slugged
 
@@ -63,7 +64,7 @@ class CourseMaterial < ApplicationRecord
               fileCount: course_material_files.count,
               imageCount: course_material_medias.count,
               videoCount: course_material_videos.count,
-              providedByAtt: new_course,
+              attribution: attribution,
               friendlyId: friendly_id,
               files: course_material_files.map(&:to_props),
               images: course_material_medias.map(&:to_props) }

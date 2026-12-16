@@ -1,6 +1,6 @@
 <% target = local_assigns[:target] || "_self" %>
-<% new_course = local_assigns[:new_course] %>
-<%= link_to destination, class: "course-widget #{new_course ? 'new-course' : ''}", download: local_assigns[:download_filename], target: target do %>
+<% attributable = local_assigns[:attributable] %>
+<%= link_to destination, class: "course-widget #{attributable&.attributed? ? 'new-course' : ''}", download: local_assigns[:download_filename], target: target do %>
   <header>
     <h3><%= title.truncate(50) %></h3>
   </header>
@@ -8,9 +8,9 @@
     <div class="summary">
       <p><%= description&.truncate(80) %></p>
     </div>
-    <% if new_course %>
+    <% if attributable&.attribution_text %>
       <div class="attribution">
-        <%= I18n.t('home.att_course_attribution')%>
+        <%= attributable.attribution_text %>
       </div>
     <% end %>
   </div>

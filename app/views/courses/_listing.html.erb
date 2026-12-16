@@ -1,6 +1,6 @@
 <div class="course-widget-grid">
   <% @courses.each do |c| %>
-    <a class="course-widget <%= c.new_course? ? 'new-course' : '' %>" href="<%= course_path(c) %>">
+    <a class="course-widget <%= c.attributed? ? 'new-course' : '' %>" href="<%= course_path(c) %>">
       <header>
         <h3><%= c.title.truncate(45) %></h3>
       </header>
