@@ -103,7 +103,7 @@ module Admin
         :sub_category_id,
         :pub_status,
         :language,
-        :new_course,
+        :attribution,
         course_material_files_attributes: %i[id file _destroy],
         course_material_medias_attributes: %i[id media _destroy],
         course_material_videos_attributes: %i[id url _destroy]

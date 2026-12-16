@@ -1,4 +1,5 @@
 class Course < ApplicationRecord
+  include Attributable
   extend FriendlyId
   friendly_id :title, use: :slugged
 
