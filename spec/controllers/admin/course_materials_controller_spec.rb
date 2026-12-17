@@ -276,6 +276,52 @@ describe Admin::CourseMaterialsController do
     end
   end
 
+  describe 'attribution' do
+    let(:www) { create(:organization, title: 'DigitalLearn', subdomain: 'www') }
+    let(:course_material) { create(:course_material) }
+
+    def update_attribution(value)
+      put :update, params: { id: course_material.id, course_material: { attribution: value } }, xhr: true, format: :json
+      course_material.reload.attribution
+    end
+
+    it 'lets a site admin on the main site set the attribution' do
+      @request.host = "#{www.subdomain}.dltest.org"
+      sign_in admin
+      expect(update_attribution('apple')).to eq 'apple'
+      expect(update_attribution('')).to be_nil
+    end
+
+    it 'ignores attribution from an organization admin on the main site' do
+      org_admin = create(:user)
+      org_admin.add_role(:organization_admin, www)
+      @request.host = "#{www.subdomain}.dltest.org"
+      sign_in org_admin
+      expect(update_attribution('apple')).to be_nil
+    end
+
+    it 'ignores attribution from a site admin on a subsite' do
+      org = create(:organization)
+      @request.host = "#{org.subdomain}.dltest.org"
+      sign_in admin
+      expect(update_attribution('apple')).to be_nil
+    end
+
+    it 'allows managing attribution for a site admin on the main site' do
+      @request.host = "#{www.subdomain}.dltest.org"
+      sign_in admin
+      get :edit, params: { id: course_material.id }
+      expect(controller.send(:can_manage_attribution?)).to be true
+    end
+
+    it 'does not allow managing attribution on a subsite' do
+      @request.host = "#{create(:organization).subdomain}.dltest.org"
+      sign_in admin
+      get :edit, params: { id: course_material.id }
+      expect(controller.send(:can_manage_attribution?)).to be false
+    end
+  end
+
   describe 'PUT #sort' do
     let(:learning_computers) { create(:course_material, title: 'Learning Computers') }
     let(:web_browsers) { create(:course_material, title: 'Web Browsers') }

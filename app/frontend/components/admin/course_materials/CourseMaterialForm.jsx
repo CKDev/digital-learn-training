@@ -16,6 +16,13 @@ import { STATUS_MAP } from "../pages/CourseMaterials";
 import ContentUploadTabs from "./ContentUploadTabs";
 import _ from "lodash";
 
+// Values match the `attribution` enum in app/models/concerns/attributable.rb
+const ATTRIBUTION_OPTIONS = [
+  { value: "", label: "None" },
+  { value: "att", label: "AT&T" },
+  { value: "apple", label: "Apple" },
+];
+
 const CourseMaterialForm = ({
   initialData,
   categories,
@@ -23,6 +30,7 @@ const CourseMaterialForm = ({
   allowedMediaTypes,
   onSubmit,
   isNew = false,
+  canManageAttribution = false,
 }) => {
   const getCategoryById = (id) =>
     categories.find((category) => category.id == id);
@@ -109,6 +117,9 @@ const CourseMaterialForm = ({
       data.append("course_material[category_id]", formData.categoryId);
       data.append("course_material[pub_status]", formData.status);
       data.append("course_material[sub_category_id]", formData.subcategoryId);
+      if (canManageAttribution) {
+        data.append("course_material[attribution]", formData.attribution || "");
+      }
 
       // Append course_material_files
       files.forEach((file, index) => {
@@ -250,6 +261,32 @@ const CourseMaterialForm = ({
             },
           }}
         />
+        {canManageAttribution && (
+          <FormControl fullWidth>
+            <InputLabel id="course-material-attribution-label" shrink>
+              Provided By
+            </InputLabel>
+            <Select
+              label="Provided By"
+              labelId="course-material-attribution-label"
+              name="attribution"
+              variant="outlined"
+              value={formData.attribution || ""}
+              onChange={handleInputChange}
+              displayEmpty
+              notched
+            >
+              {ATTRIBUTION_OPTIONS.map(({ value, label }) => (
+                <MenuItem
+                  value={value}
+                  key={`attribution-option-${value || "none"}`}
+                >
+                  {label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        )}
         <FormControl fullWidth>
           <InputLabel id="course-material-status-label">Status</InputLabel>
           <Select

@@ -3,13 +3,19 @@ import CourseMaterialForm from "../course_materials/CourseMaterialForm";
 import { createCourseMaterial } from "@api/CourseMaterialsApi";
 import { Box, Breadcrumbs, Link, Paper, Typography } from "@mui/material";
 
-const NewCourseMaterial = ({ categories, allowedFileTypes, allowedMediaTypes }) => {
+const NewCourseMaterial = ({
+  categories,
+  allowedFileTypes,
+  allowedMediaTypes,
+  canManageAttribution = false,
+}) => {
   const initialFormData = {
     title: "",
     summary: "",
     contributor: "",
     status: "D",
     language: "en",
+    attribution: "",
     categoryId: categories[0].id,
     files: [],
     images: [],
@@ -55,6 +61,7 @@ const NewCourseMaterial = ({ categories, allowedFileTypes, allowedMediaTypes }) 
         categories={categories}
         allowedFileTypes={allowedFileTypes}
         allowedMediaTypes={allowedMediaTypes}
+        canManageAttribution={canManageAttribution}
         onSubmit={handleSubmit}
       />
     </Box>

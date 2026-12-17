@@ -8,6 +8,7 @@ const EditCourseMaterial = ({
   categories,
   allowedFileTypes,
   allowedMediaTypes,
+  canManageAttribution = false,
 }) => {
   const initialFormData = {
     title: courseMaterial.title,
@@ -18,6 +19,7 @@ const EditCourseMaterial = ({
     categoryId: courseMaterial.categoryId,
     subcategoryId: courseMaterial.subcategoryId,
     language: courseMaterial.language,
+    attribution: courseMaterial.attribution || "",
     files: courseMaterial.files,
     images: courseMaterial.images,
   };
@@ -56,6 +58,7 @@ const EditCourseMaterial = ({
         categories={categories}
         allowedFileTypes={allowedFileTypes}
         allowedMediaTypes={allowedMediaTypes}
+        canManageAttribution={canManageAttribution}
         onSubmit={handleSubmit}
       />
     </Box>

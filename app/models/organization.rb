@@ -41,6 +41,11 @@ class Organization < ApplicationRecord
     find_by(subdomain: 'www')
   end
 
+  # The main (www) site, as opposed to a partner subsite.
+  def digital_learn?
+    subdomain == 'www'
+  end
+
   private
 
   THEME_COLOR_LABELS = {
