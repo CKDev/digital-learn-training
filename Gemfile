@@ -57,7 +57,7 @@ gem 'aws-sdk-s3', '~>1'
 gem 'rack-proxy'
 
 # Data migrations
-gem 'data_migrate', '~> 9.2.0'
+gem 'data_migrate', '~> 11.3'
 
 # Invitations
 gem 'devise_invitable', '~> 2.0.0'
