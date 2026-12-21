@@ -173,7 +173,7 @@ describe CourseMaterial do
         fileCount: course_material.course_material_files.count,
         imageCount: course_material.course_material_medias.count,
         videoCount: course_material.course_material_videos.count,
-        providedByAtt: false,
+        attribution: nil,
         friendlyId: course_material.friendly_id,
         files: [],
         images: []

@@ -14,7 +14,7 @@ const CourseHeader = ({
   title,
   summary,
   description,
-  providedByAtt,
+  attribution,
   fileCount,
   imageCount,
   videoCount,
@@ -24,7 +24,7 @@ const CourseHeader = ({
     <Paper elevation={0}>
       <CardHeader
         title={title}
-        action={providedByAtt == true && <ContributorAttribution />}
+        action={attribution && <ContributorAttribution attribution={attribution} />}
         subheader={
           <CourseWidgetSubheader
             fileCount={fileCount}

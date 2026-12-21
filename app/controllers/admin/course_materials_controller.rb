@@ -93,17 +93,21 @@ module Admin
         params[:course_material][:sub_category_id] = nil
       end
 
+      permitted_attributes = %i[
+        title
+        contributor
+        summary
+        description
+        sort_order
+        category_id
+        sub_category_id
+        pub_status
+        language
+      ]
+      permitted_attributes << :attribution if can_manage_attribution?
+
       params.require(:course_material).permit(
-        :title,
-        :contributor,
-        :summary,
-        :description,
-        :sort_order,
-        :category_id,
-        :sub_category_id,
-        :pub_status,
-        :language,
-        :new_course,
+        *permitted_attributes,
         course_material_files_attributes: %i[id file _destroy],
         course_material_medias_attributes: %i[id media _destroy],
         course_material_videos_attributes: %i[id url _destroy]

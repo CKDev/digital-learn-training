@@ -71,9 +71,9 @@ module Admin
         :delete_document,
         :course_order,
         :pub_date,
-        :new_course,
         { attachments_attributes: %i[course_id document title doc_type file_description _destroy] }
       ]
+      permitted_attributes << :attribution if can_manage_attribution?
       params.require(:course).permit(permitted_attributes)
     end
 

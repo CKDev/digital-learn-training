@@ -3,7 +3,7 @@
 
   <div class="course-widget-grid">
     <% @courses.each do |course| %>
-      <%= render partial: "shared/content_widget", locals: { destination: course_path(course), title: course.title, description: course.summary, new_course: course.new_course } %>
+      <%= render partial: "shared/content_widget", locals: { destination: course_path(course), title: course.title, description: course.summary, attributable: course } %>
     <% end %>
   </div>
 </section>

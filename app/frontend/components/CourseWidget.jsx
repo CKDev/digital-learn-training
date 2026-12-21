@@ -18,13 +18,13 @@ const CourseWidget = ({
   fileCount,
   imageCount,
   videoCount,
-  providedByAtt,
+  attribution,
 }) => (
   <Card>
     <Paper>
       <CardHeader
         title={title}
-        action={providedByAtt == true && <ContributorAttribution />}
+        action={attribution && <ContributorAttribution attribution={attribution} />}
         subheader={
           <CourseWidgetSubheader
             fileCount={fileCount}
